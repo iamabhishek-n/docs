@@ -1,0 +1,54 @@
+---
+title: Providers
+description: "Supported LLM and Embedding Providers"
+---
+
+Vectra is designed to be **provider-agnostic**. You can switch between different AI models by simply changing the configuration, without rewriting your application code.
+
+## Supported Providers
+
+### Embeddings
+Used for converting text into vectors.
+
+- **OpenAI**: `text-embedding-3-small`, `text-embedding-3-large`
+- **Gemini**: `text-embedding-004`
+- **Ollama**: Local models (e.g., `nomic-embed-text`)
+- **HuggingFace**: Open source models
+
+### Generation (LLM)
+Used for generating answers and agentic tasks.
+
+- **OpenAI**: `gpt-4o`, `gpt-4o-mini`
+- **Gemini**: `gemini-1.5-pro`, `gemini-1.5-flash`
+- **Anthropic**: `claude-3-5-sonnet`, `claude-3-haiku`
+- **Ollama**: Local models (e.g., `llama3`)
+- **OpenRouter**: Access to many models via a single API
+- **HuggingFace**: Text generation models
+
+## Configuration
+
+To switch providers, update the `embedding` or `llm` section of your configuration.
+
+<CodeGroup>
+```javascript Node.js
+const config = {
+  // ...
+  llm: {
+    provider: ProviderType.ANTHROPIC, // Switch to Anthropic
+    apiKey: process.env.ANTHROPIC_API_KEY,
+    modelName: 'claude-3-5-sonnet-20240620'
+  }
+};
+```
+
+```python Python
+config = VectraConfig(
+    # ...
+    llm={
+        'provider': ProviderType.ANTHROPIC, # Switch to Anthropic
+        'api_key': os.getenv('ANTHROPIC_API_KEY'),
+        'model_name': 'claude-3-5-sonnet-20240620'
+    }
+)
+```
+</CodeGroup>

@@ -1,0 +1,145 @@
+---
+title: Configuration
+description: "Full Configuration Reference"
+---
+
+Vectra uses a centralized configuration object to manage all aspects of the RAG pipeline.
+
+## Reference
+
+<CodeGroup>
+```javascript Node.js
+const { ProviderType, ChunkingStrategy, RetrievalStrategy } = require('vectra-js');
+
+const config = {
+  // Embedding Provider
+  embedding: {
+    provider: ProviderType.OPENAI,
+    apiKey: process.env.OPENAI_API_KEY,
+    modelName: 'text-embedding-3-small',
+  },
+
+  // LLM Provider
+  llm: {
+    provider: ProviderType.GEMINI,
+    apiKey: process.env.GOOGLE_API_KEY,
+    modelName: 'gemini-1.5-pro-latest',
+    // temperature: 0.3,
+    // maxTokens: 1024,
+  },
+
+  // Vector Database
+  database: {
+    type: 'postgres', // 'postgres' | 'chroma' | 'qdrant' | 'milvus'
+    clientInstance: prisma, // Your initialized DB client
+    tableName: 'Document',
+    columnMap: {
+      content: 'content',
+      vector: 'embedding',
+      metadata: 'metadata'
+    }
+  },
+
+  // Retrieval Strategy
+  retrieval: {
+    strategy: RetrievalStrategy.HYBRID, // NAIVE | HYDE | MULTI_QUERY | HYBRID | MMR
+    hybridAlpha: 0.5, // For Hybrid (0.0 = vector only, 1.0 = keyword only)
+  },
+
+  // Chunking
+  chunking: {
+    strategy: ChunkingStrategy.RECURSIVE,
+    chunkSize: 1000,
+    chunkOverlap: 200,
+  },
+
+  // Reranking (Optional)
+  reranking: {
+    enabled: false,
+    topN: 5,
+    llmConfig: { /* provider config */ }
+  },
+
+  // Memory (Optional)
+  memory: {
+    enabled: false,
+    type: 'in-memory',
+    maxMessages: 20
+  },
+
+  // Ingestion Settings
+  ingestion: {
+    rateLimitEnabled: true,
+    concurrencyLimit: 5
+  },
+
+  // Advanced: Query Planning
+  queryPlanning: {
+    tokenBudget: 2048,
+    includeCitations: true
+  }
+};
+```
+
+```python Python
+import os
+from vectra import VectraConfig, ProviderType, ChunkingStrategy, RetrievalStrategy
+
+config = VectraConfig(
+    # Embedding Provider
+    embedding={
+        'provider': ProviderType.OPENAI,
+        'api_key': os.getenv('OPENAI_API_KEY'),
+        'model_name': 'text-embedding-3-small',
+    },
+
+    # LLM Provider
+    llm={
+        'provider': ProviderType.GEMINI,
+        'api_key': os.getenv('GOOGLE_API_KEY'),
+        'model_name': 'gemini-1.5-pro-latest',
+    },
+
+    # Vector Database
+    database={
+        'type': 'postgres', # 'postgres' | 'chroma' | 'qdrant' | 'milvus'
+        'client_instance': prisma,
+        'table_name': 'Document',
+        'column_map': {
+            'content': 'content',
+            'vector': 'embedding',
+            'metadata': 'metadata'
+        }
+    },
+
+    # Retrieval Strategy
+    retrieval={
+        'strategy': RetrievalStrategy.HYBRID,
+        'hybrid_alpha': 0.5,
+    },
+
+    # Chunking
+    chunking={
+        'strategy': ChunkingStrategy.RECURSIVE,
+        'chunk_size': 1000,
+        'chunk_overlap': 200,
+    },
+
+    # Reranking
+    reranking={
+        'enabled': False,
+    },
+
+    # Memory
+    memory={
+        'enabled': False,
+    },
+
+    # Ingestion
+    ingestion={
+        'rate_limit_enabled': True,
+        'concurrency_limit': 5
+    }
+)
+```
+</CodeGroup>

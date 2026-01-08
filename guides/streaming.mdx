@@ -1,0 +1,32 @@
+---
+title: Streaming
+description: "Real-time Response Streaming"
+---
+
+Streaming allows you to display the answer to the user as it is being generated, improving perceived latency.
+
+<CodeGroup>
+```javascript Node.js
+const stream = await client.queryRAG(
+  "Write a long story about AI",
+  null, // No filters
+  true  // Enable streaming
+);
+
+for await (const chunk of stream) {
+  // chunk.delta contains the new text token
+  process.stdout.write(chunk.delta || '');
+}
+```
+
+```python Python
+stream = await client.query_rag(
+    "Write a long story about AI",
+    stream=True
+)
+
+async for chunk in stream:
+    # chunk.get('delta') contains the new text token
+    print(chunk.get('delta', ''), end='', flush=True)
+```
+</CodeGroup>

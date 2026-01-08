@@ -1,0 +1,70 @@
+---
+title: Querying
+description: "Searching and Generating Answers"
+---
+
+## Basic Query
+
+The simplest way to ask a question.
+
+<CodeGroup>
+```javascript Node.js
+const result = await client.queryRAG("How do I reset my password?");
+console.log(result.answer);
+console.log(result.sources); // List of documents used
+```
+
+```python Python
+result = await client.query_rag("How do I reset my password?")
+print(result['answer'])
+print(result['sources']) # List of documents used
+```
+</CodeGroup>
+
+## Metadata Filtering
+
+You can restrict the search to documents that match specific metadata criteria.
+
+<CodeGroup>
+```javascript Node.js
+const result = await client.queryRAG(
+  "Vacation policy",
+  { department: "HR", type: "policy" } // Filter object
+);
+```
+
+```python Python
+result = await client.query_rag(
+    "Vacation policy",
+    filter={ 'department': 'HR', 'type': 'policy' }
+)
+```
+</CodeGroup>
+
+## Conversational Query
+
+To maintain context across multiple turns, provide a `sessionId`. Vectra will automatically retrieve and update the conversation history.
+
+<CodeGroup>
+```javascript Node.js
+const sessionId = "user-123";
+
+// Turn 1
+await client.queryRAG("My name is Alice", null, false, sessionId);
+
+// Turn 2
+const res = await client.queryRAG("What is my name?", null, false, sessionId);
+// Answer: "Your name is Alice."
+```
+
+```python Python
+session_id = "user-123"
+
+# Turn 1
+await client.query_rag("My name is Alice", session_id=session_id)
+
+# Turn 2
+res = await client.query_rag("What is my name?", session_id=session_id)
+# Answer: "Your name is Alice."
+```
+</CodeGroup>

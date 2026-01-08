@@ -1,0 +1,87 @@
+---
+title: Installation
+description: "Install Vectra for Node.js or Python"
+---
+
+## Prerequisites
+
+<CodeGroup>
+```bash Node.js
+# Node.js 18 or higher is required
+node -v
+```
+
+```bash Python
+# Python 3.8 or higher is required
+python --version
+```
+</CodeGroup>
+
+## Core Library
+
+Install the core Vectra SDK.
+
+<CodeGroup>
+```bash Node.js
+npm install vectra-js
+# or
+pnpm add vectra-js
+```
+
+```bash Python
+pip install vectra-py
+# or
+uv pip install vectra-py
+```
+</CodeGroup>
+
+## Vector Store Backends
+
+Install the dependencies for your chosen vector store.
+
+<CodeGroup>
+```bash Node.js
+# Postgres (Prisma + pgvector)
+npm install @prisma/client
+
+# ChromaDB
+npm install chromadb
+
+# Qdrant
+npm install qdrant-client
+
+# Milvus
+npm install pymilvus
+```
+
+```bash Python
+# Postgres (Prisma Client Python)
+pip install prisma-client-py
+
+# ChromaDB
+pip install chromadb
+
+# Qdrant
+pip install qdrant-client
+
+# Milvus
+pip install pymilvus
+```
+</CodeGroup>
+
+## CLI Tool
+
+Vectra comes with a CLI for ingestion, configuration, and observability.
+
+<CodeGroup>
+```bash Node.js
+npm install -g vectra-js
+```
+
+```bash Python
+# The CLI is included in the package
+vectra --help
+# or
+python -m vectra.cli --help
+```
+</CodeGroup>

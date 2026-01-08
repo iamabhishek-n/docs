@@ -1,0 +1,70 @@
+---
+title: Chunking
+description: "Splitting Documents for RAG"
+---
+
+Chunking is the process of breaking down large documents into smaller, manageable pieces (chunks) for embedding and retrieval.
+
+## Strategies
+
+### Recursive Character Splitting
+The standard approach. Recursively splits text by separators (like paragraphs, newlines, sentences) until chunks fit within the desired size.
+
+- **Pros**: Fast, predictable, preserves local context.
+- **Cons**: May break semantic meaning in the middle of a thought.
+
+### Agentic Chunking
+Uses an LLM to scan the text and identify natural semantic breaks (e.g., topic transitions).
+
+- **Pros**: High-quality chunks that represent complete thoughts or topics.
+- **Cons**: Slower and more expensive (requires LLM calls during ingestion).
+
+## Configuration
+
+<CodeGroup>
+```javascript Node.js
+chunking: {
+  strategy: ChunkingStrategy.RECURSIVE,
+  chunkSize: 1000,
+  chunkOverlap: 200,
+  // separators: ['\n\n', '\n', ' ', '']
+}
+```
+
+```python Python
+chunking={
+    'strategy': ChunkingStrategy.RECURSIVE,
+    'chunk_size': 1000,
+    'chunk_overlap': 200,
+    # 'separators': ['\n\n', '\n', ' ', '']
+}
+```
+</CodeGroup>
+
+### Enabling Agentic Chunking
+
+To use Agentic chunking, you must provide an LLM configuration for the chunker.
+
+<CodeGroup>
+```javascript Node.js
+chunking: {
+  strategy: ChunkingStrategy.AGENTIC,
+  agenticLlm: {
+    provider: ProviderType.OPENAI,
+    apiKey: process.env.OPENAI_API_KEY,
+    modelName: 'gpt-4o-mini'
+  }
+}
+```
+
+```python Python
+chunking={
+    'strategy': ChunkingStrategy.AGENTIC,
+    'agentic_llm': {
+        'provider': ProviderType.OPENAI,
+        'api_key': os.getenv('OPENAI_API_KEY'),
+        'model_name': 'gpt-4o-mini'
+    }
+}
+```
+</CodeGroup>

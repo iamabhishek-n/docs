@@ -1,0 +1,52 @@
+---
+title: Retrieval Strategies
+description: "Advanced Retrieval Techniques in Vectra"
+---
+
+Retrieving the right context is crucial for RAG. Vectra supports several advanced strategies beyond simple similarity search.
+
+## Strategies
+
+### 1. Naive (Cosine Similarity)
+The standard approach. Embeds the user query and finds the nearest neighbors in the vector space.
+- **Best for**: Simple queries, exact semantic matches.
+- **Cost**: Low (1 embedding call).
+
+### 2. HyDE (Hypothetical Document Embeddings)
+Generates a hypothetical answer to the user's question using an LLM, embeds that hypothetical answer, and uses it for retrieval.
+- **Best for**: Complex questions where the answer might look different from the question.
+- **Cost**: Medium (1 LLM generation + 1 embedding call).
+
+### 3. Multi-Query
+Uses an LLM to generate multiple variations of the user's query, retrieves documents for all of them, and deduplicates results.
+- **Best for**: Ambiguous queries or queries that need to cover multiple angles.
+- **Cost**: High (1 LLM generation + N embedding calls).
+
+### 4. Hybrid (RRF)
+Combines **Vector Search** (Semantic) with **Keyword Search** (Lexical/BM25) using Reciprocal Rank Fusion (RRF).
+- **Best for**: Specific terms, names, or exact phrases that semantic search might miss.
+- **Requirements**: Supported on Postgres (with FTS) and some other backends.
+
+### 5. MMR (Maximal Marginal Relevance)
+Optimizes for both **relevance** and **diversity**. It selects documents that are similar to the query but dissimilar to already selected documents.
+- **Best for**: Avoiding redundant information in the context.
+
+## Configuration
+
+Select the strategy in your config:
+
+<CodeGroup>
+```javascript Node.js
+retrieval: {
+  strategy: RetrievalStrategy.HYBRID,
+  hybridAlpha: 0.5 // Weight between semantic (0) and keyword (1)
+}
+```
+
+```python Python
+retrieval={
+    'strategy': RetrievalStrategy.HYBRID,
+    'hybrid_alpha': 0.5
+}
+```
+</CodeGroup>

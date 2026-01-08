@@ -1,0 +1,65 @@
+---
+title: Vector Stores
+description: "Supported Vector Databases and Storage Backends"
+---
+
+Vectra abstracts the storage layer, allowing you to use different vector databases interchangeably.
+
+## Supported Backends
+
+### Postgres (via Prisma + pgvector)
+Ideal for production applications where you want to keep relational data and vectors in the same database.
+
+- **Requirements**: `pgvector` extension enabled in Postgres.
+- **Features**: Hybrid search (with FTS), Metadata filtering, ACID compliance.
+- **Setup**: Requires a `schema.prisma` file.
+
+### ChromaDB
+Great for local development and prototyping.
+
+- **Requirements**: `chromadb` package.
+- **Features**: Simple setup, local file storage or client-server mode.
+
+### Qdrant
+High-performance vector search engine.
+
+- **Requirements**: `qdrant-client`.
+- **Features**: Fast, scalable, advanced filtering.
+
+### Milvus
+Scalable vector database for massive datasets.
+
+- **Requirements**: `pymilvus` (Python) or Node.js client.
+- **Features**: Distributed, cloud-native.
+
+## Schema Flexibility (Postgres)
+
+When using Postgres, Vectra allows you to map your existing database schema to the SDK using `columnMap`.
+
+<CodeGroup>
+```javascript Node.js
+database: {
+  type: 'postgres',
+  clientInstance: prisma,
+  tableName: 'WikiPage', // Your table name
+  columnMap: {
+    content: 'bodyText',   // Map SDK 'content' to DB 'bodyText'
+    vector: 'embedding',   // Map SDK 'vector' to DB 'embedding'
+    metadata: 'meta'       // Map SDK 'metadata' to DB 'meta'
+  }
+}
+```
+
+```python Python
+database={
+    'type': 'postgres',
+    'client_instance': prisma,
+    'table_name': 'WikiPage',
+    'column_map': {
+        'content': 'bodyText',
+        'vector': 'embedding',
+        'metadata': 'meta'
+    }
+}
+```
+</CodeGroup>

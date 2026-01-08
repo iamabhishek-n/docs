@@ -1,97 +1,64 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: Introduction
+description: "Production-grade, provider-agnostic RAG SDK for Node.js and Python"
 ---
 
-## Setting up
+<img
+  className="block dark:hidden"
+  src="/images/vectraArch.png"
+  alt="Vectra Architecture"
+/>
+<img
+  className="hidden dark:block"
+  src="/images/vectraArch.png"
+  alt="Vectra Architecture"
+/>
 
-Get your documentation site up and running in minutes.
+## What is Vectra?
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+**Vectra** is a **production-grade, provider-agnostic SDK** for building **end-to-end Retrieval-Augmented Generation (RAG)** systems. It is designed for teams that need **flexibility, extensibility, correctness, and observability** across embeddings, vector databases, retrieval strategies, and LLM providers—without locking into a single vendor.
 
-## Make it yours
+Vectra provides a **fully modular RAG pipeline**:
 
-Design a docs site that looks great and empowers your users.
+```mermaid
+graph LR
+    A[Files] --> B(Chunking)
+    B --> C{Embedding API}
+    C --> D[(Vector Store)]
+    E[User Query] --> F(Retrieval)
+    D --> F
+    F --> G(Reranking)
+    G --> H[LLM Generation]
+    H --> I[Stream Output]
+```
 
-<Columns cols={2}>
+Every stage is **explicitly configurable**, validated at runtime, and observable.
+
+## Key Characteristics
+
+- **Provider-Agnostic**: Switch between OpenAI, Gemini, Anthropic, Ollama, and others with no code changes.
+- **Multiple Backends**: Support for Postgres (pgvector), ChromaDB, Qdrant, and Milvus.
+- **Advanced Retrieval**: Built-in support for HyDE, Multi-Query, Hybrid Search (RRF), and MMR.
+- **Production Ready**: Includes rate limiting, observability, evaluation, and telemetry.
+- **Unified Streaming**: Consistent streaming interface across all providers.
+
+## Available SDKs
+
+Vectra is available for both Node.js and Python with feature parity.
+
+<CardGroup cols={2}>
   <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
+    title="Node.js SDK"
+    icon="node"
+    href="/sdk/js/overview"
   >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
-
-## Create beautiful pages
-
-Everything you need to create world-class documentation.
-
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+    Get started with Vectra for Node.js
   </Card>
   <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
+    title="Python SDK"
+    icon="python"
+    href="/sdk/python/overview"
   >
-    Add sample code to demonstrate how to use your product.
+    Get started with Vectra for Python
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+</CardGroup>

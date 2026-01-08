@@ -1,0 +1,59 @@
+---
+title: Observability
+description: "Monitoring and Debugging your RAG Pipeline"
+---
+
+Vectra provides built-in tools to understand what your RAG pipeline is doing.
+
+## Callbacks
+
+You can register callbacks to hook into specific events (e.g., `onRetrievalEnd`, `onLlmStart`).
+
+<CodeGroup>
+```javascript Node.js
+const config = {
+  // ...
+  callbacks: [
+    {
+      onRetrievalEnd: (docs) => {
+        console.log(`Retrieved ${docs.length} documents`);
+      },
+      onLlmStart: (prompt) => {
+        console.log("Sending prompt to LLM:", prompt);
+      }
+    }
+  ]
+};
+```
+
+```python Python
+# Define a callback class or dict
+class MyCallback:
+    async def on_retrieval_end(self, docs):
+        print(f"Retrieved {len(docs)} documents")
+
+config = VectraConfig(
+    # ...
+    callbacks=[MyCallback()]
+)
+```
+</CodeGroup>
+
+## CLI Dashboard
+
+Vectra includes a local dashboard to visualize traces and configuration.
+
+<CodeGroup>
+```bash Node.js
+vectra dashboard
+```
+
+```bash Python
+python -m vectra.cli dashboard
+```
+</CodeGroup>
+
+The dashboard allows you to:
+- View recent query traces.
+- Inspect retrieval results and rankings.
+- Visualize the latency of each pipeline stage.

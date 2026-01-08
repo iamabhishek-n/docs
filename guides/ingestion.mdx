@@ -1,0 +1,52 @@
+---
+title: Ingestion
+description: "Loading and Indexing Documents"
+---
+
+Vectra simplifies the process of ingesting documents. It handles file reading, text extraction, chunking, embedding, and storage in a single call.
+
+## Ingesting Files or Directories
+
+You can point `ingestDocuments` (JS) or `ingest_documents` (Py) to a single file or a directory. It will recursively process all supported files.
+
+<CodeGroup>
+```javascript Node.js
+// Ingest a single folder recursively
+await client.ingestDocuments('./knowledge-base');
+
+// Ingest a single file
+await client.ingestDocuments('./contracts/agreement.pdf');
+```
+
+```python Python
+# Ingest a single folder recursively
+await client.ingest_documents('./knowledge-base')
+
+# Ingest a single file
+await client.ingest_documents('./contracts/agreement.pdf')
+```
+</CodeGroup>
+
+## Supported Formats
+
+Vectra supports the following formats out of the box:
+- `.txt`, `.md`, `.mdx`
+- `.pdf` (Text extraction)
+- `.docx`
+- `.xlsx`
+
+## Managing Indexes (Postgres)
+
+If you are using Postgres (pgvector), you should ensure that the appropriate indexes (IVFFlat and GIN) are created for performance.
+
+<CodeGroup>
+```javascript Node.js
+// Run this once after schema creation or major ingestion
+await client.vectorStore.ensureIndexes();
+```
+
+```python Python
+# Run this once after schema creation or major ingestion
+await client.vector_store.ensure_indexes()
+```
+</CodeGroup>

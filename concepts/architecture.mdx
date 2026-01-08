@@ -1,0 +1,44 @@
+---
+title: Architecture
+description: "Understanding the Vectra RAG Pipeline"
+---
+
+Vectra implements a fully modular, end-to-end RAG pipeline. Each stage is designed to be swappable and observable.
+
+```mermaid
+graph TD
+    subgraph Ingestion
+    A[Files] -->|Load| B(Text)
+    B -->|Chunk| C(Chunks)
+    C -->|Embed| D(Embeddings)
+    D -->|Store| E[(Vector DB)]
+    end
+
+    subgraph Retrieval & Generation
+    F[User Query] -->|Rewrite/Plan| G(Optimized Query)
+    G -->|Retrieve| H(Candidate Docs)
+    E --> H
+    H -->|Rerank| I(Top Docs)
+    I -->|Ground| J(Context)
+    J -->|Generate| K[LLM Response]
+    end
+```
+
+## Pipeline Stages
+
+### 1. Ingestion
+- **Loading**: Reads files (PDF, DOCX, TXT, etc.) and extracts text.
+- **Chunking**: Splits text into manageable pieces. Vectra supports **Recursive** and **Agentic** chunking.
+- **Embedding**: Converts text chunks into vector representations using providers like OpenAI or Gemini.
+- **Storage**: Saves vectors and metadata to a vector store (Postgres, Chroma, etc.).
+
+### 2. Retrieval
+- **Query Processing**: The user query can be expanded (Multi-Query) or transformed (HyDE).
+- **Vector Search**: Finds relevant chunks using cosine similarity or other metrics.
+- **Hybrid Search**: Optionally combines keyword search (BM25) with vector search using RRF.
+
+### 3. Generation
+- **Reranking**: Re-orders retrieved documents based on relevance (optional).
+- **Grounding**: Selects the best snippets to fit within the context window.
+- **Generation**: Sends the query and context to an LLM to generate the final answer.
+- **Streaming**: Returns the response token-by-token for a real-time experience.

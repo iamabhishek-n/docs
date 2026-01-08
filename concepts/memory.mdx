@@ -1,0 +1,51 @@
+---
+title: Memory
+description: "Managing Conversation History"
+---
+
+Vectra supports stateful conversations by managing memory. This allows the RAG system to understand follow-up questions and context from previous turns.
+
+## How it Works
+
+When you provide a `sessionId` during a query, Vectra:
+1. Retrieves the conversation history for that session.
+2. Includes the history in the LLM's context.
+3. Saves the new user query and AI response back to the history.
+
+## Storage Backends
+
+Memory can be stored in different backends:
+
+- **In-Memory**: Ephemeral, lost when the process restarts. Good for testing.
+- **Redis**: Fast, persistent key-value store. Ideal for production chat.
+- **Postgres**: Durable storage using a relational table.
+
+## Configuration
+
+Enable memory in your config:
+
+<CodeGroup>
+```javascript Node.js
+memory: {
+  enabled: true,
+  type: 'redis',
+  maxMessages: 20, // Keep last 20 messages
+  redis: {
+    clientInstance: redisClient,
+    keyPrefix: 'vectra:chat:'
+  }
+}
+```
+
+```python Python
+memory={
+    'enabled': True,
+    'type': 'redis',
+    'max_messages': 20,
+    'redis': {
+        'client_instance': redis_client,
+        'key_prefix': 'vectra:chat:'
+    }
+}
+```
+</CodeGroup>
